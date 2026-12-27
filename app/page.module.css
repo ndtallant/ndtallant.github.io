@@ -3,6 +3,11 @@
   padding: 28px clamp(24px, 6vw, 88px) 22px;
 }
 
+.homeMain {
+  margin-block: 12px;
+  border-block: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
 .intro {
   --portrait-width: 355px;
   --portrait-ratio: 0.75;
@@ -15,14 +20,34 @@
   padding-block: clamp(32px, 6vw, 72px);
 }
 
-.introCopy h1 {
+.introCopy h1,
+.about h1 {
   margin-bottom: 16px;
   font-size: clamp(2.25rem, 5vw, 4rem);
   line-height: 1.05;
 }
 
-.introCopy p {
+.introCopy p,
+.about p {
   line-height: 1.6;
+}
+
+.aboutLink {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.aboutLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.about {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-block: clamp(32px, 6vw, 72px);
 }
 
 .portraitWrap {

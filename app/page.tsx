@@ -11,7 +11,7 @@ export default function Home() {
         </Link>
       </header>
 
-      <main>
+      <main className={styles.homeMain}>
         <section id="intro-section" className={styles.intro}>
           <div className={styles.introCopy}>
             <h1>Hey, I&apos;m Nick</h1>
@@ -19,6 +19,9 @@ export default function Home() {
               I&apos;m a software engineer centered around building tools and systems for social good.
               Right now I&apos;m Engineering Manager of the AI platform at Turquoise—a company eliminating the financial complexity of healthcare.
             </p>
+            <Link href="/about" className={styles.aboutLink}>
+              More About Me <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
           <div className={styles.portraitWrap}>
