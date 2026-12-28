@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
+import Footer from "./components/footer";
+import Navbar from "./components/navbar";
 import "./globals.css";
+import styles from "./layout.module.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -8,14 +11,20 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Nick Tallant — Personal site",
-  description: "A small corner of the internet belonging to Nick Tallant.",
+  title: "Nick Tallant's Website",
+  description: "Nick Tallant's Website.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={outfit.variable}>
-      <body>{children}</body>
+      <body>
+        <div className={styles.site}>
+          <Navbar />
+          <main className={styles.content}>{children}</main>
+          <Footer />
+        </div>
+      </body>
     </html>
   );
 }

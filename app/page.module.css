@@ -1,13 +1,3 @@
-.page {
-  min-height: 100svh;
-  padding: 28px clamp(24px, 6vw, 88px) 22px;
-}
-
-.homeMain {
-  margin-block: 12px;
-  border-block: 1px solid color-mix(in srgb, currentColor 8%, transparent);
-}
-
 .intro {
   --portrait-width: 355px;
   --portrait-ratio: 0.75;

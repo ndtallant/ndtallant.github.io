@@ -8,18 +8,16 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.about}>
-        <h1>About Me</h1>
-        <p>
-          I&apos;m Nick Tallant, a software engineer who builds tools and systems
-          for social good. I currently manage the AI platform engineering team
-          at Turquoise.
-        </p>
-        <Link href="/" className={styles.aboutLink}>
-          Back to Home
-        </Link>
-      </main>
+    <div className={styles.about}>
+      <h1>About Me</h1>
+      <p>
+        I&apos;m Nick Tallant, a software engineer who builds tools and systems
+        for social good. I currently manage the AI platform engineering team
+        at Turquoise.
+      </p>
+      <Link href="/" className={styles.aboutLink}>
+        Back to Home
+      </Link>
     </div>
   );
 }
