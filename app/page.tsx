@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import imageStyles from "./feathered-image.module.css";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -24,7 +25,7 @@ export default function Home() {
             fill
             preload
             sizes="(max-width: 403px) calc(100vw - 48px), 355px"
-            className={styles.portrait}
+            className={`${imageStyles.feathered} ${styles.portrait}`}
           />
         </div>
       </div>

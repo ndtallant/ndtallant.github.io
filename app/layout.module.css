@@ -1,4 +1,6 @@
 .site {
+  --site-divider: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+
   display: flex;
   flex-direction: column;
   min-height: 100svh;
@@ -8,5 +10,5 @@
 .content {
   flex: 1 0 auto;
   margin-block: 12px;
-  border-block: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+  border-block: var(--site-divider);
 }

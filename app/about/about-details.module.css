@@ -1,0 +1,38 @@
+.pageTitle {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section h2 {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+}
+
+.entries {
+  display: grid;
+  gap: 20px;
+}
+
+.entry {
+  max-inline-size: 42rem;
+}
+
+.entry h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.meta {
+  margin-bottom: 4px;
+  color: color-mix(in srgb, currentColor 75%, transparent);
+  font-size: 0.9rem;
+}
+
+.highlights {
+  padding-inline-start: 1.25rem;
+  line-height: 1.6;
+}
