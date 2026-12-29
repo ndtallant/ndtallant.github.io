@@ -1,99 +1,60 @@
-export type RoleEntry = {
+type ExperienceEntry = {
   title: string;
   dates?: string;
+  organization: string;
   description: string | readonly string[];
 };
 
-export type CompanyEntry = {
-  name: string;
-  location?: string;
-  dates?: string;
-  roles: readonly [RoleEntry, ...RoleEntry[]];
-};
-
-export const experience: readonly CompanyEntry[] = [
+export const experience: readonly ExperienceEntry[] = [
   {
-    name: "Turquoise",
+    title: "Engineering Manager, AI Platform",
     dates: "Present",
-    roles: [
-      {
-        title: "Engineering Manager, AI Platform",
-        dates: "Present",
-        description:
-          "I manage the AI platform team at Turquoise, a company working to simplify healthcare finances.",
-      },
+    organization: "Turquoise",
+    description:
+      "I manage the AI platform team at Turquoise, a company working to simplify healthcare finances.",
+  },
+  {
+    title: "Senior Software Engineer",
+    organization: "Recidiviz, Remote",
+    description:
+      "Recidiviz is building a common, open-source, technical infrastructure to help the criminal justice system achieve better outcomes (both for the public and those within the system). With the right tools, we can surface earned releases for incarcerated people, prevent avoidable admissions, and reduce racial disparities.",
+  },
+  {
+    title: "Lead Software Engineer",
+    dates: "March, 2023-October, 2023",
+    organization: "Omelas, Remote",
+    description: [
+      "Maintain the ingestion and ETL of hundreds of thousands of propaganda documents a day.",
+      "Deploy and maintain machine learning models through REST APIs and containerized batching services. Models are fine tuned from HuggingFace transformers, PyTorch, and spaCy open source models.",
+      "Directly manage and mentor other members of the team.",
     ],
   },
   {
-    name: "Recidiviz",
-    location: "Remote",
-    roles: [
-      {
-        title: "Senior Software Engineer",
-        description:
-          "Recidiviz builds open-source tools to help the criminal justice system improve outcomes, identify people who have earned release, prevent avoidable admissions, and reduce racial disparities.",
-      },
-    ],
+    title: "Senior Data Engineer",
+    dates: "2020-2022",
+    organization: "Omelas, Remote",
+    description:
+      "Construct and maintain serverless data ingestion pipelines for global online propaganda, as well as deploy machine learning models into production for analysis of media.",
   },
   {
-    name: "Omelas",
-    location: "Remote",
-    dates: "2020–2022; March–October 2023",
-    roles: [
-      {
-        title: "Lead Software Engineer",
-        dates: "March–October 2023",
-        description: [
-          "Maintained data ingestion and ETL pipelines that processed hundreds of thousands of propaganda documents per day.",
-          "Deployed and maintained machine learning models through REST APIs and containerized batch services, using Hugging Face Transformers, PyTorch, and spaCy.",
-          "Managed and mentored teammates.",
-        ],
-      },
-      {
-        title: "Senior Data Engineer",
-        dates: "2020–2022",
-        description:
-          "Built and maintained serverless pipelines for collecting online propaganda worldwide and deployed machine learning models for media analysis.",
-      },
-    ],
-  },
-  {
-    name: "U.S. Special Operations Command",
-    location: "Washington, D.C.",
+    title: "Civic Innovation Fellow",
     dates: "2020",
-    roles: [
-      {
-        title: "Civic Innovation Fellow",
-        dates: "2020",
-        description:
-          "Built data science products for U.S. Special Operations Command using media relevant to special operations.",
-      },
-    ],
+    organization: "US SOCOM, Washington D.C.",
+    description:
+      "Created data science products for US Special Operations Command utilizing media of interest to special operations.",
   },
   {
-    name: "UChicago Political Science",
-    location: "Chicago, IL",
-    dates: "2019–2020",
-    roles: [
-      {
-        title: "Geospatial Data Scientist",
-        dates: "2019–2020",
-        description:
-          "Built spatial datasets on land reform in postwar Italy and evaluated those policies using a spatial regression discontinuity design.",
-      },
-    ],
+    title: "Geospatial Data Scientist",
+    dates: "2019 - 2020",
+    organization: "UChicago Political Science, Chicago, IL",
+    description:
+      "Created and combined spatial data concerning land reform policies in post-WWII Italy, and evaluated those policies through a spatial regression discontinuity design.",
   },
   {
-    name: "UChicago Consortium on School Research",
-    location: "Chicago, IL",
-    dates: "2018–2019",
-    roles: [
-      {
-        title: "Data & Governance Fellow",
-        dates: "2018–2019",
-        description:
-          "Studied the implementation of Common Core standards in Chicago Public Schools using hierarchical linear modeling and a decade of administrative data.",
-      },
-    ],
+    title: "Data & Governance Fellow",
+    dates: "2018 - 2019",
+    organization: "UChicago Consortium on School Research, Chicago, IL",
+    description:
+      "Researched the implementation of Common Core State Standards within Chicago Public Schools by utilizing hierarchical linear modeling and a decade administrative data.",
   },
 ];
