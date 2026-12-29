@@ -1,0 +1,74 @@
+.pageTitle {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sectionTitle {
+  margin-bottom: 16px;
+  padding-block-start: clamp(24px, 4vw, 48px);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.entries {
+  --timeline-gap: 20px;
+  --timeline-node-size: 12px;
+  --timeline-node-center: 0.9375rem;
+  --timeline-line-width: 2px;
+  --timeline-color: #000;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--timeline-gap);
+  list-style: none;
+}
+
+.entries::before {
+  position: absolute;
+  inset-block: var(--timeline-node-center) 0;
+  inset-inline-start: calc((var(--timeline-node-size) - var(--timeline-line-width)) / 2);
+  inline-size: var(--timeline-line-width);
+  background: var(--timeline-color);
+  content: "";
+}
+
+.entry {
+  position: relative;
+  max-inline-size: calc(42rem + 24px);
+  padding-inline-start: 24px;
+}
+
+.entry::before {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  inset-block-start: calc(var(--timeline-node-center) - var(--timeline-node-size) / 2);
+  inset-inline-start: 0;
+  inline-size: var(--timeline-node-size);
+  block-size: var(--timeline-node-size);
+  border: 2px solid var(--timeline-color);
+  border-radius: 50%;
+  background: var(--background);
+  content: "";
+}
+
+.entry h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.meta {
+  margin-bottom: 4px;
+  color: color-mix(in srgb, currentColor 75%, transparent);
+  font-size: 0.9rem;
+}
+
+.highlights {
+  padding-inline-start: 1.25rem;
+  line-height: 1.6;
+}

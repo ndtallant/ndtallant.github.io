@@ -1,0 +1,150 @@
+.section {
+  margin-block-start: 24px;
+  padding-block-start: 24px;
+  border-block-start: var(--site-divider);
+}
+
+.sectionTitle {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+}
+
+.entries {
+  container: education / inline-size;
+  display: grid;
+  gap: 20px;
+}
+
+.entry {
+  display: grid;
+  grid-template: "layer" auto / minmax(0, 1fr);
+  align-items: center;
+  isolation: isolate;
+}
+
+.entry[data-school="uchicago"] {
+  --scrim-rgb: 45 0 0;
+}
+
+.entry[data-school="tamu-commerce"] {
+  --scrim-rgb: 33 59 106;
+}
+
+/* The image sets the card height; the scrim feathers independently. */
+.backdrop {
+  --scrim-fade: 24px;
+
+  grid-area: layer;
+  position: relative;
+  margin-inline: -12px;
+  pointer-events: none;
+}
+
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  opacity: 0.45;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(var(--scrim-rgb) / 45%) 20%,
+    rgb(var(--scrim-rgb) / 30%) 60%,
+    rgb(var(--scrim-rgb) / 12%) 100%
+  );
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--scrim-fade), #000 calc(100% - var(--scrim-fade)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--scrim-fade), #000 calc(100% - var(--scrim-fade)), transparent);
+  mask-composite: intersect;
+}
+
+.content {
+  grid-area: layer;
+  z-index: 1;
+  padding: clamp(20px, 4cqi, 56px);
+  color: #fff;
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 80%),
+    0 0 10px rgb(0 0 0 / 55%);
+}
+
+.degreeDetails {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.degreeTitle {
+  font-size: clamp(1.5rem, 4.1cqi, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.content .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  max-inline-size: none;
+  margin-block: 8px;
+  font-size: clamp(1rem, 2cqi, 1.6rem);
+}
+
+.dates {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.content .description {
+  /* Let the heading and metadata set the width, not the description. */
+  contain: inline-size;
+  max-inline-size: none;
+  text-align: start;
+}
+
+@container education (max-width: 32rem) {
+  .entry {
+    grid-template-areas:
+      "layer"
+      "description";
+    row-gap: 12px;
+  }
+
+  /* Let the heading and description occupy separate card rows. */
+  .content,
+  .degreeDetails {
+    display: contents;
+  }
+
+  .degreeHeader {
+    grid-area: layer;
+    z-index: 1;
+    justify-self: center;
+    padding: clamp(0.625rem, 3.5cqi, 1rem);
+  }
+
+  .degreeTitle {
+    font-size: clamp(1rem, 5.5cqi, 1.5rem);
+  }
+
+  .content .meta {
+    gap: 2px 8px;
+    margin-block: 4px;
+    font-size: clamp(0.75rem, 3.5cqi, 1rem);
+    line-height: 1.25;
+  }
+
+  .content .description {
+    grid-area: description;
+    contain: none;
+    color: var(--foreground);
+    text-shadow: none;
+  }
+}

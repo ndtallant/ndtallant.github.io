@@ -1,0 +1,21 @@
+.feathered {
+  --edge-fade: clamp(22px, 6vw, 32px);
+
+  object-fit: cover;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      #000 var(--edge-fade),
+      #000 calc(100% - var(--edge-fade)),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--edge-fade),
+      #000 calc(var(--fade-end, 100%) - var(--fade-depth, var(--edge-fade))),
+      transparent var(--fade-end, 100%)
+    );
+  mask-composite: intersect;
+}

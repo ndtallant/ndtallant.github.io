@@ -1,0 +1,90 @@
+.intro {
+  --portrait-width: 355px;
+  --portrait-ratio: 0.75;
+
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) var(--portrait-width);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: clamp(32px, 6vw, 72px);
+}
+
+.introCopy h1,
+.about h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.introCopy p,
+.about p {
+  line-height: 1.6;
+}
+
+.aboutLink {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.aboutLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.about {
+  padding-block: clamp(32px, 6vw, 72px);
+}
+
+.about p {
+  max-width: 42rem;
+}
+
+.portraitWrap {
+  position: relative;
+  z-index: 0;
+  justify-self: end;
+  width: min(100%, var(--portrait-width));
+}
+.imageFrame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: var(--portrait-ratio);
+  overflow: hidden;
+  transform: rotate(1deg);
+}
+
+@media (max-width: 760px) {
+  .intro {
+    --copy-start: calc(min(100cqw, var(--portrait-width)) / var(--portrait-ratio) * 2 / 3);
+
+    container-type: inline-size;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0;
+    max-width: 39rem;
+    margin-inline: auto;
+  }
+
+  .introCopy,
+  .portraitWrap {
+    grid-area: 1 / 1;
+  }
+
+  .introCopy {
+    position: relative;
+    z-index: 1;
+    justify-self: start;
+    width: min(100%, 25rem);
+    margin-top: var(--copy-start);
+    padding: clamp(16px, 3vw, 24px);
+  }
+
+  .portrait {
+    --fade-end: var(--copy-start);
+    --fade-depth: clamp(44px, 11vw, 80px);
+  }
+}
