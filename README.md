@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nick Tallant’s website
 
-## Getting Started
+## Local development
 
-First, run the development server:
+Use Node.js 22.13 or later in the Node 22 release line.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To preview the static export locally:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+python3 -m http.server --directory out 8000
+```
 
-## Learn More
+## GitHub Pages deployment
 
-To learn more about Next.js, take a look at the following resources:
+Before the first deployment, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Confirm that `nicktallant.com` is still set as the custom domain. GitHub Pages manages the custom domain in settings for Actions deployments; the old root `CNAME` file is not needed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The [Pages workflow](.github/workflows/pages.yml) builds and deploys the static `out/` directory on pushes to `master`. If the first run happens before Pages is configured, rerun it from the Actions tab after updating the settings. Do not commit `out/`.
