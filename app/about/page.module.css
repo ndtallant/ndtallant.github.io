@@ -7,9 +7,10 @@
   white-space: nowrap;
 }
 
-.section h2 {
+.sectionTitle {
   margin-bottom: 16px;
-  font-size: 1.25rem;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
 }
 
 .entries {
@@ -22,8 +23,17 @@
 }
 
 .entry h3 {
-  font-size: 1.05rem;
-  font-weight: 500;
+  font-size: 1.5rem;
+}
+
+.roles {
+  display: grid;
+  gap: 12px;
+  margin-block-start: 8px;
+}
+
+.role h4 {
+  font-size: 1.125rem;
 }
 
 .meta {

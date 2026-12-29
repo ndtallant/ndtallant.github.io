@@ -10,12 +10,12 @@
 }
 
 .entries {
+  container: education / inline-size;
   display: grid;
   gap: 20px;
 }
 
 .entry {
-  container-type: inline-size;
   display: grid;
   grid-template: "layer" auto / minmax(0, 1fr);
   align-items: center;
@@ -73,6 +73,13 @@
     0 0 10px rgb(0 0 0 / 55%);
 }
 
+.degreeDetails {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+
 .degreeTitle {
   font-size: clamp(1.5rem, 4.1cqi, 4rem);
   font-weight: 500;
@@ -83,13 +90,61 @@
 .content .meta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 16px;
+  align-items: baseline;
+  gap: 4px 16px;
   max-inline-size: none;
   margin-block: 8px;
   font-size: clamp(1rem, 2cqi, 1.6rem);
 }
 
 .dates {
+  margin-inline-start: auto;
   white-space: nowrap;
+}
+
+.content .description {
+  /* Let the heading and metadata set the width, not the description. */
+  contain: inline-size;
+  max-inline-size: none;
+  text-align: start;
+}
+
+@container education (max-width: 32rem) {
+  .entry {
+    grid-template-areas:
+      "layer"
+      "description";
+    row-gap: 12px;
+  }
+
+  /* Let the heading and description occupy separate card rows. */
+  .content,
+  .degreeDetails {
+    display: contents;
+  }
+
+  .degreeHeader {
+    grid-area: layer;
+    z-index: 1;
+    justify-self: center;
+    padding: clamp(0.625rem, 3.5cqi, 1rem);
+  }
+
+  .degreeTitle {
+    font-size: clamp(1rem, 5.5cqi, 1.5rem);
+  }
+
+  .content .meta {
+    gap: 2px 8px;
+    margin-block: 4px;
+    font-size: clamp(0.75rem, 3.5cqi, 1rem);
+    line-height: 1.25;
+  }
+
+  .content .description {
+    grid-area: description;
+    contain: none;
+    color: var(--foreground);
+    text-shadow: none;
+  }
 }
